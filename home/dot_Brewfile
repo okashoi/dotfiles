@@ -75,3 +75,7 @@ cask "visual-studio-code", args: { appdir: "/Applications" }
 npm "@anthropic-ai/claude-code"
 npm "@github/copilot"
 npm "@mermaid-js/mermaid-cli"
+
+# 環境固有のパッケージは Git 管理外の ~/.Brewfile.local に書く
+local_brewfile = File.expand_path("~/.Brewfile.local")
+instance_eval(File.read(local_brewfile)) if File.exist?(local_brewfile)

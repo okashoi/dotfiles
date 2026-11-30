@@ -24,6 +24,9 @@ chezmoi は、macOS では `brew install chezmoi`、Linux では `sh -c "$(curl 
 - パッケージは、一覧が変わったときだけ `chezmoi apply` が入れる。dotfiles だけを書き出すときは `chezmoi apply --exclude=scripts`。
   - macOS: `home/dot_Brewfile`（`brew bundle --global`）
   - Linux: apt で入れるものは `home/.chezmoidata/packages.yaml`、apt にない CLI ツールは `home/dot_config/mise/config.toml`（mise）
+- そのマシンだけで使うパッケージは、Git 管理外のファイルに書く。
+  - macOS: `~/.Brewfile.local` に Brewfile の書式で書く。`~/.Brewfile` が読み込むので `brew bundle cleanup --global` の対象にならず、変えたときは `chezmoi apply` が入れる。
+  - Linux: `~/.config/mise/conf.d/*.toml` に mise の書式で書き、`mise install` で入れる。
 - OS や用途による違いは、テンプレート（`*.tmpl`）の中で `.chezmoi.os` と `.role` で分岐する。書き出さないファイルは `home/.chezmoiignore` に書く。
 - `~/.claude/settings.json` は Claude Code が `/model` などで書き換えるので、既存の内容に `home/.chezmoitemplates/claude-settings.json` のキーだけをマージする。そこから消したキーは `~` 側に残るので、手で消す。
 

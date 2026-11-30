@@ -1,6 +1,8 @@
 {{- if eq .chezmoi.os "darwin" -}}
 #!/bin/bash
-# ~/.Brewfile が変わったときだけ実行する。.Brewfile: {{ include "dot_Brewfile" | sha256sum }}
+# ~/.Brewfile か ~/.Brewfile.local が変わったときだけ実行する。
+# .Brewfile: {{ include "dot_Brewfile" | sha256sum }}
+# .Brewfile.local: {{ $local := joinPath .chezmoi.homeDir ".Brewfile.local" }}{{ if stat $local }}{{ include $local | sha256sum }}{{ end }}
 set -euo pipefail
 
 brew bundle --global --force
