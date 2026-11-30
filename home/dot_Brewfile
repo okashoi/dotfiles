@@ -46,19 +46,27 @@ cask "1password", args: { appdir: "/Applications" }
 cask "1password-cli"
 # Application launcher and productivity software
 cask "alfred", args: { appdir: "/Applications" }
+# Anthropic's official Claude AI desktop app
+cask "claude", args: { appdir: "/Applications" }
 # Voice and text chat software
 cask "discord", args: { appdir: "/Applications" }
+# App to build and share containerised applications and microservices
+cask "docker-desktop", args: { appdir: "/Applications" }
 cask "font-udev-gothic", args: { appdir: "/Applications" }
 # Terminal emulator that uses platform-native UI and GPU acceleration
 cask "ghostty"
 # Web browser
 cask "google-chrome", args: { appdir: "/Applications" }
+# Japanese input software
+cask "google-japanese-ime"
 # JetBrains tools manager
 cask "jetbrains-toolbox", args: { appdir: "/Applications" }
 # Noise cancelling application
 cask "krisp", args: { appdir: "/Applications" }
 # Build, run, and govern agents across the software development lifecycle
 cask "docker/tap/sbx", trusted: true
+# Plugin for AWS CLI to start and end sessions that connect to managed instances
+cask "session-manager-plugin"
 # Team communication and collaboration software
 cask "slack", args: { appdir: "/Applications" }
 # Open-source code editor
