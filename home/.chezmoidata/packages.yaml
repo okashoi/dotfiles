@@ -1,0 +1,10 @@
+# Linux で apt から入れるパッケージ。apt にない CLI ツールは dot_config/mise/config.toml に書く。
+# macOS のパッケージは dot_Brewfile に書く。
+apt:
+  - curl
+  - git
+  - jq
+  - peco
+  - vim
+  - xsel
+  - zsh

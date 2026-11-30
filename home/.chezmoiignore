@@ -1,0 +1,12 @@
+{{- if ne .chezmoi.os "darwin" }}
+.Brewfile
+Library
+{{- end }}
+{{- if ne .chezmoi.os "linux" }}
+.config/mise
+{{- end }}
+{{- if ne .role "work" }}
+.sbxenv.yaml
+.config/git/sbx.gitconfig
+.config/git/work.gitconfig
+{{- end }}

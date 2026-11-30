@@ -16,8 +16,8 @@ additionalWorkspaces:
   - path: ${{ env.fileDir }}/.gitignore-global
     target: /home/agent/.gitignore-global
     readOnly: true
-  - path: ${{ env.fileDir }}/Projects/src/github.com/linkage-corp/.gitconfig
-    target: /home/agent/Projects/src/github.com/linkage-corp/.gitconfig
+  - path: ${{ env.fileDir }}/.config/git/work.gitconfig
+    target: /home/agent/.config/git/work.gitconfig
     readOnly: true
   - path: ${{ env.fileDir }}/.config/git/sbx.gitconfig
     target: /home/agent/.config/git/sbx.gitconfig

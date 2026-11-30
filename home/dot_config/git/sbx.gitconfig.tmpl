@@ -4,8 +4,10 @@
 	path = ~/.config/git/host.gitconfig
 # ホストの .gitconfig の includeIf "gitdir:~/..." はサンドボックスの HOME では一致しない。
 # ワークスペースはホストと同じ絶対パスにマウントされるので、ホームより下の部分で照合する。
-[includeIf "gitdir:**/github.com/linkage-corp/"]
-	path = ~/Projects/src/github.com/linkage-corp/.gitconfig
+{{- range splitList "," .workOrgs | compact }}
+[includeIf "gitdir:**/{{ trim . }}/"]
+	path = ~/.config/git/work.gitconfig
+{{- end }}
 # 署名に使う 1Password の op-ssh-sign と SSH エージェントがサンドボックスにはない
 [commit]
 	gpgsign = false

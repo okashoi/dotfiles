@@ -1,0 +1,15 @@
+# Linux で、apt にない CLI ツールを mise で入れる
+[tools]
+aws-cli = "latest"
+aws-vault = "latest"
+ghq = "latest"
+github-cli = "latest"
+go = "latest"
+herdr = "latest"
+jnv = "latest"
+node = "lts"
+python = "3.13"
+task = "latest"
+"npm:@anthropic-ai/claude-code" = "latest"
+"npm:@github/copilot" = "latest"
+"npm:@mermaid-js/mermaid-cli" = "latest"

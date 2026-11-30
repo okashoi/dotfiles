@@ -1,0 +1,12 @@
+{{- /* chezmoi:modify-template */ -}}
+{{- /*
+  Claude Code は /model などでこのファイルを自分で書き換える。
+  既存の内容に .chezmoitemplates/claude-settings.json のキーだけを深くマージし、ほかのキーは Claude Code に任せる。
+  claude-settings.json から消したキーは ~ 側に残るので、手で消す。
+*/ -}}
+{{- $current := dict -}}
+{{- if trim .chezmoi.stdin -}}
+{{-   $current = fromJson .chezmoi.stdin -}}
+{{- end -}}
+{{- $managed := includeTemplate "claude-settings.json" . | fromJson -}}
+{{- index (jq ".[0] * .[1]" (list $current $managed)) 0 | toPrettyJson "  " -}}

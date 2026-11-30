@@ -174,3 +174,24 @@ bindkey '^X^E' edit-command-line
 bindkey '^]' peco-src
 bindkey '^R' peco-history
 bindkey '^G^B' peco-git-branch
+{{- if eq .chezmoi.os "darwin" }}
+
+#-------
+# macOS
+#-------
+export PATH=/opt/homebrew/opt/libpq/bin:$PATH
+alias ls="ls -GF"
+{{- else if eq .chezmoi.os "linux" }}
+
+#-------
+# Linux
+#-------
+alias ls="ls -F --color"
+alias pbcopy="xsel --clipboard --input"
+
+# mise の公式のインストールスクリプトは ~/.local/bin に置く
+export PATH=$HOME/.local/bin:$PATH
+if command -v mise >/dev/null; then
+  eval "$(mise activate zsh)"
+fi
+{{- end }}

@@ -1,0 +1,13 @@
+{{- $role := promptChoiceOnce . "role" "このマシンの用途" (list "work" "personal") -}}
+{{- $workEmail := "" -}}
+{{- $workOrgs := "" -}}
+{{- if eq $role "work" -}}
+{{-   $workEmail = promptStringOnce . "workEmail" "仕事用の git のメールアドレス" -}}
+{{-   $workOrgs = promptStringOnce . "workOrgs" "仕事用のメールアドレスを使う ghq のディレクトリ（カンマ区切り。例: github.com/example-corp）" -}}
+{{- end -}}
+sourceDir = {{ .chezmoi.workingTree | quote }}
+
+[data]
+role = {{ $role | quote }}
+workEmail = {{ $workEmail | quote }}
+workOrgs = {{ $workOrgs | quote }}

@@ -24,7 +24,7 @@
 - git worktree はリポジトリ内の `.worktree/<ブランチ名>` に作る。作業ディレクトリの中に置けば、ファイルアクセスの許可を待たずに済む。
 - PhpStorm MCP は PhpStorm で開いているプロジェクトにしか使えない。git worktree で作業するときは、その worktree を別のプロジェクトとして開くようユーザーに依頼する。言語レベルとインデックスは開いたプロジェクトの composer.json と vendor で決まる。
   - worktree を開いていないまま `projectPath` に worktree を渡すと、エラーにならず、同じ相対パスのメインの作業ツリーのファイルが書き換わる。worktree で MCP を使う前に、ユーザーが worktree を開いたことを確かめ、実行後はメインの作業ツリーの `git status` も見る。
-- セッションの中で使い方を指示されたり新たに発見した場合は、次回以降使えるように反映する。`~/.claude/CLAUDE.md` は生成物なので、元の `~/Projects/src/github.com/okashoi/dotfiles/common/.claude/CLAUDE.md` を編集し、`install.sh` を実行する。
+- セッションの中で使い方を指示されたり新たに発見した場合は、次回以降使えるように反映する。`~/.claude/CLAUDE.md` は chezmoi が書き出すので、元の `~/Projects/src/github.com/okashoi/dotfiles/home/dot_claude/CLAUDE.md` を編集し、`chezmoi apply` を実行する。
 
 ## コミット
 

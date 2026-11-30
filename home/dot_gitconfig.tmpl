@@ -29,3 +29,19 @@
 	root = ~/Projects/src
 [pull]
 	rebase = false
+{{- if eq .chezmoi.os "darwin" }}
+[user]
+	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJwGS4fStN2yEJLB32wfexAh2UV7m48dTvkjoT8/eFhJ
+[gpg]
+	format = ssh
+[gpg "ssh"]
+	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+[commit]
+	gpgsign = true
+{{- end }}
+{{- if eq .role "work" }}
+{{- range splitList "," .workOrgs | compact }}
+[includeIf "gitdir:~/Projects/src/{{ trim . }}/"]
+	path = ~/.config/git/work.gitconfig
+{{- end }}
+{{- end }}

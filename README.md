@@ -1,32 +1,33 @@
 # dotfiles
 
-## 適用
+[chezmoi](https://www.chezmoi.io/) で管理する。ソースは `home/` の下にある（`.chezmoiroot`）。
+
+## 新しいマシンへの導入
 
 ```sh
-./install.sh <role>-<os>   # 例: ./install.sh work-macos / ./install.sh personal-linux
+git clone https://github.com/okashoi/dotfiles.git ~/Projects/src/github.com/okashoi/dotfiles
+chezmoi init --source ~/Projects/src/github.com/okashoi/dotfiles
+chezmoi apply
 ```
 
-`role` は `work` か `personal`、`os` は `macos` か `linux`。`--files-only` を付けると、dotfiles を書き出すだけで、パッケージのインストール（macOS の `brew bundle`）はしない。
+`chezmoi init` で次を聞かれ、答えは `~/.config/chezmoi/chezmoi.toml` に保存される。このファイルは git 管理外。
 
-## 構成
+- このマシンの用途（`work` / `personal`）
+- 仕事用の場合、仕事用の git のメールアドレスと、そのアドレスを使う ghq のディレクトリ（カンマ区切り。例: `github.com/example-corp,github.com/example-group`）
 
-各ディレクトリはホームディレクトリと同じ構成で、`install.sh` が次の順に重ねて `~` に書き出す。
+chezmoi は、macOS では `brew install chezmoi`、Linux では `sh -c "$(curl -fsLS get.chezmoi.io)" -- -b ~/.local/bin` で入れる。
 
-| 層 | 置くもの |
-|---|---|
-| `common/` | すべての環境で使う設定 |
-| `os/<os>/` | OS に依存する設定（パス、コマンドの違い、Homebrew） |
-| `role/<role>/` | 仕事用・個人用の違い（仕事の組織の git 設定、sbx） |
-| `env/<role>-<os>/` | role と OS の組み合わせでしか使わない設定 |
-| `local/` | コミットしない設定（後述） |
+## 日々の使い方
 
-同じパスのファイルが複数の層にあれば、JSON は深くマージし、そのほかは連結する。TOML・YAML は連結すると壊れるので、1つの層にだけ置く。
-
-`~` のファイルは生成物なので、設定はリポジトリ側で編集して `install.sh` を再実行する。アプリや手作業で `~` 側が書き換えられていると、`install.sh` はそのファイルを上書きせずに差分を表示する。残す変更をリポジトリに移してから再実行するか、`-f` を付けて上書きする。
-
-`.claude/settings.json` は Claude Code が `/model` などで書き換えるので、`~` の既存の内容にリポジトリの内容をマージして書き出す。リポジトリには、環境を作り直したときに再現したいキーだけを書く。リポジトリから消したキーは `~` 側に残るので、手で消す。
+- 設定はリポジトリ側（`home/` の下）で編集し、`chezmoi apply` で `~` に書き出す。`chezmoi diff` で書き出す前の差分を見られる。
+- `~` 側のファイルが前回の書き出しのあとに書き換えられていると、`chezmoi apply` は上書きしてよいか確認する。
+- パッケージは、一覧が変わったときだけ `chezmoi apply` が入れる。dotfiles だけを書き出すときは `chezmoi apply --exclude=scripts`。
+  - macOS: `home/dot_Brewfile`（`brew bundle --global`）
+  - Linux: apt で入れるものは `home/.chezmoidata/packages.yaml`、apt にない CLI ツールは `home/dot_config/mise/config.toml`（mise）
+- OS や用途による違いは、テンプレート（`*.tmpl`）の中で `.chezmoi.os` と `.role` で分岐する。書き出さないファイルは `home/.chezmoiignore` に書く。
+- `~/.claude/settings.json` は Claude Code が `/model` などで書き換えるので、既存の内容に `home/.chezmoitemplates/claude-settings.json` のキーだけをマージする。そこから消したキーは `~` 側に残るので、手で消す。
 
 ## コミットしない情報
 
-- 公開したくないが秘密ではない設定（仕事のメールアドレス、取引先の組織名、社内のホスト名）は `local/` に置く。`local/` は `.gitignore` で除外していて、ほかの層と同じく重ねて書き出す。git には残らないので、1Password の Secure Note などに控えておく。
-- トークンやパスワードはファイルに書かず、1Password から実行時に読む（`op read "op://<vault>/<item>/<field>"`、`op run`）。`gh` のように資格情報を OS のキーチェーンに保存するツールは、その仕組みに任せる。
+- 公開したくないが秘密ではない値（仕事のメールアドレス、取引先の組織名）は、`~/.config/chezmoi/chezmoi.toml` の `[data]` に置き、テンプレートから参照する。git には残らないので、1Password の Secure Note などに控えておく。
+- トークンやパスワードはファイルに書かず、1Password から読む。テンプレートでは `{{ onepasswordRead "op://<vault>/<item>/<field>" }}`、シェルでは `op read` / `op run` を使う。`gh` のように資格情報を OS のキーチェーンに保存するツールは、その仕組みに任せる。

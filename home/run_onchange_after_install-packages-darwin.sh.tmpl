@@ -1,0 +1,7 @@
+{{- if eq .chezmoi.os "darwin" -}}
+#!/bin/bash
+# ~/.Brewfile が変わったときだけ実行する。.Brewfile: {{ include "dot_Brewfile" | sha256sum }}
+set -euo pipefail
+
+brew bundle --global --force
+{{ end -}}

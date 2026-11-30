@@ -5,6 +5,8 @@ tap "homebrew/bundle"
 brew "aws-vault"
 # Official Amazon AWS command-line interface
 brew "awscli"
+# Manage your dotfiles across multiple diverse machines, securely
+brew "chezmoi"
 # Get a file from an HTTP, HTTPS or FTP server
 brew "curl"
 # GitHub command-line tool

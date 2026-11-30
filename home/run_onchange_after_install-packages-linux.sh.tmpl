@@ -1,0 +1,17 @@
+{{- if eq .chezmoi.os "linux" -}}
+#!/bin/bash
+# パッケージの一覧が変わったときだけ実行する。
+# apt: {{ .apt | join " " }}
+# mise: {{ include "dot_config/mise/config.toml" | sha256sum }}
+set -euo pipefail
+
+sudo apt-get update
+sudo apt-get install -y {{ .apt | join " " }}
+
+# mise の公式のインストールスクリプトは ~/.local/bin/mise に置く
+mise=$(command -v mise || echo "$HOME/.local/bin/mise")
+if [ ! -x "$mise" ]; then
+  curl -fsSL https://mise.run | sh
+fi
+"$mise" install
+{{ end -}}
