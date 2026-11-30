@@ -36,7 +36,7 @@ brew "openssl@3"
 # Simplistic interactive filtering tool
 brew "peco"
 # Interpreted, interactive, object-oriented programming language
-brew "python@3.13"
+brew "python@3.15"
 # Vi 'workalike' with many additional features
 brew "vim"
 
