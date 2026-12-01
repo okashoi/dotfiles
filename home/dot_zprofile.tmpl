@@ -1,0 +1,10 @@
+{{- if eq .chezmoi.os "darwin" -}}
+# The following lines were added by Docker Desktop to add commands to your PATH.
+export PATH="$PATH:{{ .chezmoi.homeDir }}/.docker/bin"
+# End of Docker Desktop section.
+
+eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# Added by Toolbox App
+export PATH="$PATH:{{ .chezmoi.homeDir }}/Library/Application Support/JetBrains/Toolbox/scripts"
+{{ end -}}
