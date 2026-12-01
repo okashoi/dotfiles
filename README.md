@@ -30,6 +30,7 @@ chezmoi は、macOS では `brew install chezmoi`、Linux では `sh -c "$(curl 
 - そのマシンだけで接続する ssh のホストは、Git 管理外の `~/.ssh/config.local` に書く。`~/.ssh/config` が読み込む。
 - OS や用途による違いは、テンプレート（`*.tmpl`）の中で `.chezmoi.os` と `.role` で分岐する。書き出さないファイルは `home/.chezmoiignore` に書く。
 - `~/.claude/settings.json` は Claude Code が `/model` などで書き換えるので、既存の内容に `home/.chezmoitemplates/claude-settings.json` のキーだけをマージする。そこから消したキーは `~` 側に残るので、手で消す。
+- Claude Code の skill は、公開してよいものだけを `home/dot_claude/skills/<skill 名>/` に置く。公開しないものは `~/.claude/skills/` に直接置き、Git では管理しない。chezmoi はリポジトリにないファイルを消さないので、両方が同じディレクトリに並ぶ。`chezmoi add ~/.claude/skills` のようにディレクトリごと追加すると公開しない skill まで入るので、skill のディレクトリを 1 つずつ追加する。
 
 ## コミットしない情報
 
