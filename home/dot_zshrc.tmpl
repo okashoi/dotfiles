@@ -174,6 +174,27 @@ bindkey '^X^E' edit-command-line
 bindkey '^]' peco-src
 bindkey '^R' peco-history
 bindkey '^G^B' peco-git-branch
+
+#-----
+# AWS
+#-----
+# AWS のプロファイルと起動中の EC2 インスタンスを peco で選び、Session Manager で接続する
+# 使い方: ssm [プロファイル]
+function ssm() {
+  local profile=${1:-$(aws configure list-profiles | peco --prompt 'PROFILE>')}
+  [ -n "$profile" ] || return 1
+
+  # aws-vault の MFA の入力と peco が端末を取り合わないよう、一覧の取得と選択を分ける
+  local instances
+  instances=$(aws-vault exec "$profile" -- aws ec2 describe-instances \
+    --filters Name=instance-state-name,Values=running \
+    --query 'Reservations[].Instances[].[InstanceId, Tags[?Key==`Name`].Value | [0], PrivateIpAddress]' \
+    --output text) || return
+  local instance=$(print -r -- "$instances" | peco --prompt 'INSTANCE>')
+  [ -n "$instance" ] || return 1
+
+  aws-vault exec "$profile" -- aws ssm start-session --target "${instance%%$'\t'*}"
+}
 {{- if eq .chezmoi.os "darwin" }}
 
 #-------
