@@ -202,6 +202,12 @@ function ssm() {
 #-------
 export PATH=/opt/homebrew/opt/libpq/bin:$PATH
 alias ls="ls -GF"
+
+# herdr はサーバーを起動したときの SSH_AUTH_SOCK をペインに引き継ぎ、sbx はそれをサンドボックスに転送する。
+# 1Password の SSH エージェントは ~/.ssh/config の IdentityAgent でしか指定していないため、ここで渡す
+function herdr() {
+  SSH_AUTH_SOCK="$HOME/Library/Group Containers/2BUA8C4S2C.com.1password/t/agent.sock" command herdr "$@"
+}
 {{- else if eq .chezmoi.os "linux" }}
 
 #-------
