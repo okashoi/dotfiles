@@ -12,4 +12,5 @@ python = "3.15"
 task = "latest"
 "npm:@anthropic-ai/claude-code" = "latest"
 "npm:@github/copilot" = "latest"
-"npm:@mermaid-js/mermaid-cli" = "latest"
+# chromium-bidi（puppeteer の依存）は 157 系からソースが Chromium 本体に移り、provenance なしで公開されている
+"npm:@mermaid-js/mermaid-cli" = { version = "latest", trust_policy_excludes = ["chromium-bidi@157.0.8090-0"] }
