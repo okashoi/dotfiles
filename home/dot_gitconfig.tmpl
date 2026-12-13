@@ -1,3 +1,7 @@
+{{- $wsl := false -}}
+{{- if eq .chezmoi.os "linux" -}}
+{{-   $wsl = .chezmoi.kernel.osrelease | lower | contains "microsoft" -}}
+{{- end -}}
 [user]
 	name = OKADA Shohei
 	email = okashoicircus0@gmail.com
@@ -8,6 +12,10 @@
 	excludesfile = ~/.gitignore-global
 	autocrlf = false
 	quotepath = false
+{{- if $wsl }}
+	# 1Password の SSH エージェントは Windows 側にあるので、Windows の ssh を使う
+	sshCommand = ssh.exe
+{{- end }}
 [color]
 	ui = true
 [alias]
@@ -29,13 +37,19 @@
 	root = ~/Projects/src
 [pull]
 	rebase = false
+{{- $sshSignProgram := "" }}
 {{- if eq .chezmoi.os "darwin" }}
+{{-   $sshSignProgram = "/Applications/1Password.app/Contents/MacOS/op-ssh-sign" }}
+{{- else if $wsl }}
+{{-   $sshSignProgram = lookPath "op-ssh-sign-wsl.exe" }}
+{{- end }}
+{{- if $sshSignProgram }}
 [user]
 	signingkey = ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIJwGS4fStN2yEJLB32wfexAh2UV7m48dTvkjoT8/eFhJ
 [gpg]
 	format = ssh
 [gpg "ssh"]
-	program = /Applications/1Password.app/Contents/MacOS/op-ssh-sign
+	program = {{ $sshSignProgram }}
 [commit]
 	gpgsign = true
 {{- end }}
